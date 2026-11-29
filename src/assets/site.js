@@ -34,6 +34,8 @@
   if (!form) return;
   const items = [...document.querySelectorAll('[data-filter-list] [data-story]')];
   const empty = document.querySelector('[data-empty]');
+  const preparingNotice = document.querySelector('[data-scene-preparing]');
+  const resultLine = document.querySelector('.result-line');
   const list = document.querySelector('[data-filter-list]');
   const readableCountEl = document.querySelector('[data-readable-count]');
   const previewCountEl = document.querySelector('[data-preview-count]');
@@ -97,10 +99,17 @@
     });
     if (readableCountEl) readableCountEl.textContent = readable;
     if (previewCountEl) previewCountEl.textContent = preview;
+    const sceneIsSoon = Boolean(scene) && [...form.querySelectorAll('button[data-soon]')].some((button) => button.dataset.scene === scene);
     if (publishedSection) publishedSection.hidden = readable === 0;
     if (previewBlock) previewBlock.hidden = preview === 0;
-    if (empty) empty.hidden = readable + preview !== 0;
-    if (list && !publishedSection) list.hidden = readable + preview === 0;
+    if (empty) empty.hidden = readable + preview !== 0 || sceneIsSoon;
+    if (preparingNotice) preparingNotice.hidden = !sceneIsSoon;
+    if (resultLine) resultLine.hidden = sceneIsSoon;
+    if (list && !publishedSection) {
+      list.hidden = readable + preview === 0;
+      // term rows set display:grid, which overrides the hidden attribute.
+      list.style.display = sceneIsSoon ? 'none' : '';
+    }
     if (summary) summary.textContent = `${selectedTags.length ? selectedTags.join(' / ') : '全部标签'} · ${({'L1':'入门','L2':'进阶','L3':'精读'})[level] || '全部难度'}${queryText ? ` · 搜索「${queryText}」` : ''}`;
 
     const params = new URLSearchParams();

@@ -42,6 +42,12 @@
           "batch": 1,
           "summary": "公开投资思想笔记：事实叙述，非寓言",
           "format_default": "brief"
+        },
+        {
+          "id": "earnings-truth",
+          "title": "财报与真相",
+          "batch": 2,
+          "summary": "面向投资者，拆解知名上市公司的公开财报"
         }
       ]
     },
