@@ -6,8 +6,8 @@ const read = (p) => { assert.ok(fs.existsSync(path.join(out, p)), `missing ${p}`
 const home = read('index.html');
 assert.equal((home.match(/class="series-card/g) || []).length, 8, 'home shows every series, including the preparing earnings-truth card');
 assert.match(home, /名人投资理念/);
-assert.match(home, /8 个场景 · 27 篇可读 · 9 篇预告/);
-assert.match(home, /<aside class="hero-note"><strong>不是先背定义，而是先听故事。<\/strong><p>在熟悉的情境里遇见概念，用白话表格拆清机制，再回到实际例子。<\/p><span class="small">8 个场景 · 27 篇可读 · 9 篇预告<\/span><\/aside>/);
+assert.match(home, /8 个场景 · 29 篇可读 · 7 篇预告/);
+assert.match(home, /<aside class="hero-note"><strong>不是先背定义，而是先听故事。<\/strong><p>在熟悉的情境里遇见概念，用白话表格拆清机制，再回到实际例子。<\/p><span class="small">8 个场景 · 29 篇可读 · 7 篇预告<\/span><\/aside>/);
 assert.doesNotMatch(home, /即将上线/);
 const seriesGrid = home.slice(home.indexOf('<div class="series-grid">'), home.indexOf('id="life-path"'));
 assert.ok(seriesGrid.indexOf('/series/investor-ideas/') < seriesGrid.indexOf('/series/earnings-truth/'), '财报与真相 follows 名人投资理念');
@@ -81,18 +81,18 @@ assert.match(paycheckCounts, /value="L3" disabled/);
 assert.match(paycheckCounts, /精读尚无可读正文/);
 assert.match(paycheckCounts, /接下来/);
 // Planned stories are non-clickable cards only.
-for (const slug of ['ledger-hears-no-coins', 'tide-goes-out', 'shelf-vs-hotpot', 'fixed-vs-floating', 'duration-mismatch', 'juglar-vs-kitchin', 'debt-supercycle-sketch', 'graham-mr-market', 'lynch-know-what-you-own']) {
+for (const slug of ['ledger-hears-no-coins', 'tide-goes-out', 'shelf-vs-hotpot', 'fixed-vs-floating', 'duration-mismatch', 'juglar-vs-kitchin', 'debt-supercycle-sketch']) {
   assert.ok(!fs.existsSync(path.join(out, `story/${slug}/index.html`)), `planned ${slug} has no fake story page`);
 }
 const index = read('terms/index.html');
-assert.equal((index.match(/class="term-row"/g) || []).length, 94, 'ninety-four terms after the three business stories');
+assert.equal((index.match(/class="term-row"/g) || []).length, 98, 'ninety-eight terms; 安全边际 and 能力圈 merge with the Buffett brief');
 assert.match(index, /data-scene=/); assert.match(index, /data-difficulty=/); assert.match(index, /data-tag=/); assert.match(index, /name="difficulty"/);
 assert.match(index, /data-scene="earnings-truth"[^>]*data-soon="true"/);
 assert.doesNotMatch(index, /data-scene="earnings-truth"[^>]*disabled/);
 assert.match(index, /data-scene-preparing hidden/);
 assert.match(index, /这个场景正在筹备中/);
 assert.match(index, /data-term-search/); assert.match(index, /name="q"/);
-assert.match(index, /data-readable-count>94</);
+assert.match(index, /data-readable-count>98</);
 assert.match(index, /data-preview-count>0</);
 assert.match(index, /data-tag="保险"/);
 assert.doesNotMatch(index, /data-tag="保险"[^>]*>保障专题 · 筹备中/);
@@ -153,8 +153,11 @@ assert.match(jars, /返回系列 · 第一笔工资/);
 assert.doesNotMatch(jars, /返回系列 · 市场与周期|story\/new-ship-and-resale/, 'three-jars related stays in first-paycheck');
 const ideas = read('series/investor-ideas/index.html');
 assert.match(ideas, /class="format-badge">理念/);
-assert.match(ideas, /3 篇理念 · 2 篇预告/);
-assert.match(ideas, /class="format-badge preview-badge">预告/);
+assert.match(ideas, /5 篇理念/);
+assert.doesNotMatch(ideas, /篇预告|接下来|class="format-badge preview-badge">预告/);
+assert.match(ideas, /<a href="\/story\/graham-mr-market\/">格雷厄姆：市场先生与安全边际源流<\/a>/);
+assert.match(ideas, /<a href="\/story\/lynch-know-what-you-own\/">彼得·林奇：只买你懂的生意<\/a>/);
+assert.doesNotMatch(ideas, /<span>格雷厄姆：市场先生与安全边际源流<\/span>|<span>彼得·林奇：只买你懂的生意<\/span>/);
 assert.match(ideas, /筛选后/);
 assert.match(ideas, /索罗斯：反射性与盛衰序列/);
 assert.doesNotMatch(ideas, /篇故事|篇完整故事/);
@@ -176,6 +179,8 @@ assert.match(wave, /潮汐表上的「大潮」刻度/);
 const published = {
   'soros-reflexivity': { title: '索罗斯：反射性与盛衰序列', series: '名人投资理念', brief: true, terms: ['反射性', '盛衰序列', '流行偏见'], contexts: ['reflexivity', 'boom-bust', 'prevailing bias'] },
   'duan-buy-good-wait': { title: '段永平：买好的、等等、少动作', series: '名人投资理念', brief: true, terms: ['买公司', '不懂不做', '等待'], contexts: ['公开表述中的「买股票就是买公司」', '能力圈的公开表述', '公开表述中的耐心与少操作'] },
+  'graham-mr-market': { title: '格雷厄姆：市场先生与安全边际源流', series: '名人投资理念', brief: true, date: '2026-11-29', terms: ['市场先生', '安全边际', '清算价值直觉'], contexts: ['Mr. Market，《聪明的投资者》中的比喻', 'margin of safety，《聪明的投资者》把它称为投资的中心概念', '净营运资产、净流动资产价值等在《证券分析》里讨论的保守资产标准'] },
+  'lynch-know-what-you-own': { title: '彼得·林奇：只买你懂的生意', series: '名人投资理念', brief: true, date: '2026-11-29', terms: ['生活中的投资线索', '分类框架', '能力圈'], contexts: ['《彼得·林奇的成功投资》等著作中关于个人投资者本地观察的表述', '林奇公开著述里对股票类型的划分（缓慢增长、稳定增长、快速增长、周期、困境反转、资产隐蔽等）', '与「知道自己拥有什么、为什么拥有」相接；能力圈一词也常出现在巴菲特传统里'] },
   'sleep-well-size': { title: '能睡得着的仓位', series: '第一笔工资', brief: false, terms: ['风险偏好', '风险承受力', '回撤'], contexts: ['「我觉得自己扛得住」', '「这笔钱少一块，生活会不会被掀翻」', '投罐缩水的那几个月'] },
   'two-tickets-same-road': { title: '同一条路，两张车票', series: '第一笔工资', brief: false, terms: ['申购费', '销售服务费', '管理费与托管费', '外扣法'], contexts: ['上车时的登车费', '路上每天扣的一笔服务费', '两种票都要交的油钱', '窗口先撕一角再给票'] },
   'lantern-sign-priced-in': { title: '灯会签与已被定价', series: '市场与周期', brief: false, terms: ['预期差', '隐含波动率', '隐含波动率压缩'], contexts: ['灯亮了，却没有比大家以为的更亮', '灯会签的贵贱', '揭幕后签几乎成了废纸'] },
@@ -185,7 +190,7 @@ for (const [slug, spec] of Object.entries(published)) {
   const seriesPage = spec.series === '名人投资理念' ? ideas : spec.series === '第一笔工资' ? paycheck : read('series/markets-cycles/index.html');
   assert.match(page, new RegExp(`<h1>${spec.title}</h1>`), slug);
   assert.match(page, new RegExp(`返回系列 · ${spec.series}`), slug);
-  assert.match(page, /2026-11-15/, `${slug} date`);
+  assert.match(page, new RegExp(spec.date || '2026-11-15'), `${slug} date`);
   assert.match(page, spec.brief ? /href="#story">理念/ : /href="#story">故事/, slug);
   assert.match(page, spec.brief ? /文中对应/ : /故事里对应/, slug);
   const table = page.match(/class="term-table"[\s\S]*?<\/table>/)?.[0] || '';
@@ -398,4 +403,4 @@ assert.match(css, /\.business-stories/);
 assert.match(css, /\.business-path-nav/);
 assert.doesNotMatch(css, /\.life-timeline,\s*\.business|\.business-path-nav,\s*\.life-path-nav/, 'business path does not reuse life timeline selectors');
 
-console.log('P0 smoke tests: PASS — 8 scenes, 27 readable, 9 previews, 94 terms; life timeline 7/6/0; business path 5/0.');
+console.log('P0 smoke tests: PASS — 8 scenes, 29 readable, 7 previews, 98 terms; life timeline 7/6/0; business path 5/0.');
