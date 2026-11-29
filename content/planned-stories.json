@@ -215,5 +215,91 @@
     "difficulty": "L2",
     "tags": ["投资"],
     "topics": ["养老与传承"]
+  },
+  {
+    "slug": "sun-yuchen-value-and-narrative",
+    "title": "孙宇晨：自称的价值投资，与叙事和代币",
+    "seriesSlug": "investor-ideas",
+    "difficulty": "L2",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "公开自评里的价值投资与数字资产",
+      "「基本面 + 科技叙事」自我概括",
+      "与安全边际 / 能力圈对照"
+    ]
+  },
+  {
+    "slug": "bogle-costs-and-index",
+    "title": "约翰·博格：成本、指数，与不要找英雄",
+    "seriesSlug": "investor-ideas",
+    "difficulty": "L1",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "成本是相对可控的一边",
+      "指数 / 持有整个市场的直觉",
+      "不要找英雄"
+    ]
+  },
+  {
+    "slug": "fisher-scuttlebutt-growth",
+    "title": "菲利普·费雪：闲聊调研与成长股的十五项要点",
+    "seriesSlug": "investor-ideas",
+    "difficulty": "L2",
+    "tags": [
+      "投资",
+      "微观"
+    ],
+    "topics": [
+      "闲聊调研",
+      "成长股的十五项要点",
+      "集中与长期持有"
+    ]
+  },
+  {
+    "slug": "receivables-aging-and-notes",
+    "title": "货已送出，欠条却越拖越长",
+    "seriesSlug": "running-a-business",
+    "difficulty": "L2",
+    "tags": [
+      "投资",
+      "微观"
+    ],
+    "topics": [
+      "应收账款账龄",
+      "应收增速是否持续快于收入",
+      "票据当回款"
+    ]
+  },
+  {
+    "slug": "compounding-quiet-years",
+    "title": "雪球最怕的不是坡短，是总被拍散",
+    "seriesSlug": "retirement-legacy",
+    "difficulty": "L1",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "长期复利直觉",
+      "时间、费率、中途打断",
+      "取用之前复利靠什么才有机会发生"
+    ]
+  },
+  {
+    "slug": "legacy-structure-not-a-pile",
+    "title": "留下的不是一堆柴，是一张怎么分的图",
+    "seriesSlug": "retirement-legacy",
+    "difficulty": "L2",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "留下什么、给谁、何时用、谁来安排",
+      "用途和时间分开想",
+      "安排可能走不同通道（概念级）"
+    ]
   }
 ]
