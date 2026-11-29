@@ -225,12 +225,13 @@ function loadContent() {
   const seriesModels = series.map((s) => {
     const storiesIn = bySeries[s.slug] || [];
     const publishedStories = storiesIn.filter((x) => !x.planned);
-    return { ...s, stories: storiesIn, publishedStories, coverage: coverageOf(publishedStories),
+    const soon = publishedStories.length === 0 && storiesIn.length === 0;
+    return { ...s, stories: storiesIn, publishedStories, soon, coverage: coverageOf(publishedStories),
       lifeCount: (lifeSlugsBySeries.get(s.slug) || new Set()).size,
       levels: [...new Set(storiesIn.map((x) => x.level))] };
   });
   const readableSeries = seriesModels.filter((s) => s.publishedStories.length > 0);
-  const preparingSeries = seriesModels.filter((s) => s.publishedStories.length === 0);
+  const preparingSeries = seriesModels.filter((s) => s.publishedStories.length === 0 && !s.soon);
   const seriesOrder = Object.fromEntries(series.map((item) => [item.slug || item.id, item.order ?? 99]));
   const byStable = (a, b) => {
     const order = (seriesOrder[a.seriesSlug] ?? 99) - (seriesOrder[b.seriesSlug] ?? 99);
