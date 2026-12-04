@@ -1,0 +1,37 @@
+<div class="ab-well" id="abnormal-bound" data-clean-href="{{ '/abnormal-bound/' | url }}">
+  <div class="ab-wrap">
+    <header class="ab-mast">
+      <div class="ab-mast-id">
+        <h1 class="ab-mast-title" id="ab-mast-title"><a class="ab-product" id="ab-product" href="{{ '/abnormal-bound/' | url }}">{{ abnormalBound.name }}</a></h1>
+        <p class="ab-sub">{{ abnormalBound.subtitle }}</p>
+        <span class="ab-chip ab-chip-neutral">{{ abnormalBound.realtimeTag }}</span>
+      </div>
+      <form class="ab-search" id="ab-search" role="search" action="{{ '/abnormal-bound/' | url }}" method="get" autocomplete="off">
+        <label class="visually-hidden" for="ab-q">股票代码或名称</label>
+        <div class="ab-search-row">
+          <input id="ab-q" name="q" type="search" placeholder="输入股票代码或名称" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="ab-suggest" aria-expanded="false" autocomplete="off">
+          <button class="ab-clear" id="ab-clear" type="button" hidden>清除</button>
+          <button class="ab-submit" type="submit">查询</button>
+        </div>
+        <ul class="ab-suggest" id="ab-suggest" role="listbox" hidden></ul>
+        <p class="ab-field-error" id="ab-field-error" role="alert" hidden></p>
+      </form>
+    </header>
+    <p class="ab-banner">{{ abnormalDataset.banner }}</p>
+    <div id="ab-stage" aria-live="polite">
+      <section class="ab-empty">
+        {% for line in abnormalBound.emptyLines %}
+        <p>{{ line }}</p>
+        {% endfor %}
+      </section>
+    </div>
+    <footer class="ab-disclaimer">
+      {% for line in abnormalBound.disclaimer %}
+      <p>{{ line }}</p>
+      {% endfor %}
+    </footer>
+  </div>
+</div>
+<script type="application/json" id="ab-product-json">{{ abnormalBound | json | safe }}</script>
+<script type="application/json" id="ab-dataset">{{ abnormalDataset | json | safe }}</script>
+<noscript><p class="ab-banner">需要启用 JavaScript 才能按代码查询。上面的说明和文末声明不依赖脚本。</p></noscript>
