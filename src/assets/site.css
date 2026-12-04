@@ -167,3 +167,6 @@ p.business-lede { margin: 0 0 20px; }
   .business-body td > span[data-field] { display: block; margin-bottom: 2px; font-size: .75rem; font-weight: 700; color: var(--text-secondary); }
   #business-path .story-list, .business-stories .story-list { grid-template-columns: 1fr; }
 }
+@media (max-width: 719px) {
+  .app-bar nav { flex-wrap: wrap; row-gap: 4px; }
+}

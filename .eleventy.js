@@ -369,6 +369,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter('bySlug', (items, slug) => (items || []).find((item) => item.slug === slug));
   eleventyConfig.addPassthroughCopy('src/assets', '/assets');
   eleventyConfig.addWatchTarget('content/');
+  eleventyConfig.addWatchTarget('src/data/abnormal-bound/');
   return {
     pathPrefix,
     dir: { input: 'src', output: '_site', includes: '_includes' },

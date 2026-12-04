@@ -3,3 +3,8 @@ _site/
 .DS_Store
 
 _preview-shots/
+
+# Local EOD bars and derived scratch output. Never commit raw OHLCV.
+tools/abnormal-bound/data/
+__pycache__/
+*.pyc
