@@ -1,0 +1,129 @@
+{
+  "kind": "sample-derived",
+  "notLiveOfficialFeed": true,
+  "provenance": "Display record for the checked official rolling replay of 002412 as of 2026-08-25 with the index unchanged. Numbers follow tools/abnormal-bound/RULES-AND-DATA.md section 8 and the decided product defaults (3-day cumulative, end-day count, rolling triggers). This file contains no OHLCV bars and is not an exchange or index-company end-of-day feed.",
+  "banner": "当前是样本衍生结果，不是交易所或指数公司的官方日终馈送，也不是实时行情。只有 002412（汉森制药）附有已核对的公式复算，截止日锁定为 2026-08-25。其他代码只有简称、板块和 ST 标记，没有测算数字。",
+  "asOfTradeDate": "2026-08-25",
+  "asOfWeekday": "周二",
+  "dataGeneratedAtDisplay": "2026-12-04 16:00",
+  "universe": [
+    {"code": "002412", "name": "汉森制药", "board": "szse_main", "boardLabel": "深主板", "st": false},
+    {"code": "000001", "name": "平安银行", "board": "szse_main", "boardLabel": "深主板", "st": false},
+    {"code": "300750", "name": "宁德时代", "board": "szse_chinext", "boardLabel": "创业板", "st": false},
+    {"code": "600519", "name": "贵州茅台", "board": "sse_main", "boardLabel": "沪主板", "st": false},
+    {"code": "601318", "name": "中国平安", "board": "sse_main", "boardLabel": "沪主板", "st": false}
+  ],
+  "ineligible": {
+    "sample_missing": "这只证券在样本名单里，但公开页还没有它的衍生测算。当前没有接入官方日终更新，页面不会编造进度或空间。"
+  },
+  "noResult": "未找到该证券。请改用六位代码或简称，或从建议中选择。",
+  "snapshots": {
+    "002412": {
+      "code": "002412",
+      "name": "汉森制药",
+      "boardLabel": "深主板",
+      "subtitle": "异动边界 · 异动计算",
+      "severeHit": true,
+      "severeLabel": "已达严重异动",
+      "hitRuleLabels": ["10 日内 4 次同向"],
+      "boardLine": "深主板 · 深证A股指数",
+      "deviation10Label": "10 日涨幅偏离值",
+      "deviation10Display": "+73.34%",
+      "changeLabel": "截止日涨幅",
+      "changeDisplay": "+9.99%",
+      "changeTone": "up",
+      "closeLabel": "截止日收盘",
+      "closeDisplay": "12.33 元",
+      "triggerPctLabel": "触发涨幅",
+      "triggerPctDisplay": "+16.10%",
+      "triggerPriceLabel": "触发价",
+      "triggerPriceDisplay": "14.32 元",
+      "bindingRuleLabel": "按 10 日严重异动",
+      "asOfLine": "数据截止 2026-08-25（周二）· 北京时间",
+      "updatedLine": "数据更新 2026-12-04 16:00 · 北京时间",
+      "realtimeLine": "价格与涨幅均为截止日收盘，非实时行情。",
+      "count": {
+        "text": "近 10 日已异动 4 次",
+        "label": "机械计数，非交易所公布次数",
+        "hitNote": "已达次数口径（深主板 10 日内 4 次同向）"
+      },
+      "resetDate": null,
+      "rules": [
+        {
+          "key": "common_3d",
+          "title": "3 日普通异动",
+          "currentDisplay": "+34.01%",
+          "thresholdDisplay": "+20.0%",
+          "status": "triggered",
+          "statusLabel": "触发",
+          "tone": "triggered",
+          "bar": 1,
+          "aux": "偏离累计 +34.01%"
+        },
+        {
+          "key": "severe_10d",
+          "title": "10 日严重异动",
+          "currentDisplay": "+73.34%",
+          "thresholdDisplay": "+100.0%",
+          "status": "safe",
+          "statusLabel": "安全",
+          "tone": "safe",
+          "bar": 0.7334,
+          "aux": "偏离累计 +73.34%"
+        },
+        {
+          "key": "severe_30d",
+          "title": "30 日严重异动",
+          "currentDisplay": "+102.84%",
+          "thresholdDisplay": "+200.0%",
+          "status": "safe",
+          "statusLabel": "安全",
+          "tone": "safe",
+          "bar": 0.5142,
+          "aux": "偏离累计 +102.84%"
+        }
+      ],
+      "space": {
+        "title": "严重异动空间",
+        "assumption": "按未来指数不变估算",
+        "baselineNote": "基准日次数口径已达严重异动。下列 T+1 / T+2 价格是指数不变下的官方滚动估算，不是交易所已公布的未来公告。",
+        "limitNote": "该证券涨停幅度 10%。单日涨停价相对截止日收盘约 +9.98%（四舍五入到分）。",
+        "compareLine": "对照 10 日偏离 +100.0% / 30 日偏离 +200.0%，取先触及者。",
+        "horizons": [
+          {
+            "title": "T+1",
+            "hint": "下一交易日",
+            "statusLabel": "未触发",
+            "qualifier": "估算：T+1 涨停仍不触及",
+            "qualifierTone": "safe",
+            "triggerPriceDisplay": "14.32 元",
+            "flatDisplay": "+16.10%",
+            "limitDisplay": "+9.98%",
+            "maxSafeDisplay": "+9.98%",
+            "price10Label": "10 日 100% 触发价",
+            "price10Display": "14.32 元",
+            "price30Label": "30 日 200% 触发价",
+            "price30Display": "—",
+            "price30Reason": "样本衍生结果不含该滚动窗口的期初前收盘，不编造触发价。"
+          },
+          {
+            "title": "T+2",
+            "hint": "下两个交易日",
+            "statusLabel": "未触发",
+            "qualifier": "估算：T+2 涨停路径将触及",
+            "qualifierTone": "warning",
+            "triggerPriceDisplay": "14.46 元",
+            "flatDisplay": "+17.30%",
+            "limitDisplay": "+21.01%",
+            "maxSafeDisplay": "+17.22%",
+            "price10Label": "10 日 100% 触发价",
+            "price10Display": "14.46 元",
+            "price30Label": "30 日 200% 触发价",
+            "price30Display": "—",
+            "price30Reason": "样本衍生结果不含该滚动窗口的期初前收盘，不编造触发价。"
+          }
+        ]
+      }
+    }
+  }
+}

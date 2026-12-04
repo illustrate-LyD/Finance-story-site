@@ -11,9 +11,9 @@
 ### 首页 `/`
 
 ```
-[AppBar: Logo | 首页 系列▾ 人生 生意 索引 | ThemeToggle]
+[AppBar: Logo | 首页 系列▾ 人生 生意 索引 异动计算 | ThemeToggle]  ← 2026-12-04 索引后加「异动计算」，见 §12
 [Hero: 一句话定位 + CTA「从场景开始」/「术语索引」]
-[HeroNote 诚实数字：N 个场景 · M 篇可读 · K 篇预告]  ← 口径见 §7；场景数不含人生/生意索引
+[HeroNote 诚实数字：N 个场景 · M 篇可读 · K 篇预告]  ← 口径见 §7；场景数不含人生/生意索引，也不含异动计算
 [系列栅格 SeriesCard（有文可进 / 筹备中 soon）]
 [人生路径 LifePath：按人生阶段读，7 站时间线 → /life/]  ← 见 §10，不是第 8 张系列卡
 [生意路径 BusinessPath：按生意读 → /business/]  ← 见 §11，不是新系列，也不是时间线
@@ -95,6 +95,10 @@ Nibble：`format` 缺省 = `story`；brief 时 Toc 第一项 label=`理念`，�
 ```
 
 无 FilterBar；不要做成时间线。完整组件与验收见 **`docs/BUSINESS_PATH.md`**。索引见 `content/business-path.json`，正文见 `content/business-path.md`（不要当故事采集）。
+
+### 异动边界 `/abnormal-bound/`（2026-12-04）
+
+站内工具路径，不是系列、不是故事。导航在「索引」之后加「异动计算」，顺序为「首页 · 系列 · 人生 · 生意 · 索引 · 异动计算」。一期不进首页栅格 / FilterBar / Hero 场景数，不加首页模块，不改 Hero CTA。壳层与工具井的令牌边界、验收见 **`docs/ABNORMAL_BOUND.md`**。工具井组件与计算口径见 `/workspace/severe-abnormal-volatility/docs/DESIGN_HANDOFF.md`（该文档顶部勘误已指向接入说明）。
 
 ---
 
@@ -364,7 +368,7 @@ h1, .story-content h2, .page-header h1, .featured-pick h2, .section-heading h2 {
 
 规则：
 
-1. **场景数** = 导航/栅格里露出的系列数（含筹备中卡），与 IA 一致。**不要**把「人生场景」时间线或「生意篇」索引算进场景数。
+1. **场景数** = 导航/栅格里露出的系列数（含筹备中卡），与 IA 一致。**不要**把「人生场景」时间线、「生意篇」索引或「异动计算」工具算进场景数。
 2. **可读数** = 全站已发布 story+brief 篇数；**预告数** = 全站 planned 条数。
 3. 三个数均服务端/构建时写入，禁止手写死数；构建无内容时显示 `0`，不要藏掉整行。
 4. 副文案仍可保留「不是先背定义…」；数字行用 `.small` / secondary，勿做成大统计墙。
@@ -616,6 +620,7 @@ h1, .story-content h2, .page-header h1, .featured-pick h2, .section-heading h2 {
     .series-menu                筹备中项为 span.is-preparing，不是死链
     nav a[href$="/life/"]      人生（2026-11-22 新增）
     nav a[href$="/business/"]  生意（2026-11-23 新增，在人生与索引之间）
+    nav a[href$="/abnormal-bound/"]  异动计算（2026-12-04 新增，在索引之后；见 §12）
   main#main
   footer.site-footer
 
@@ -668,6 +673,10 @@ h1, .story-content h2, .page-header h1, .featured-pick h2, .section-heading h2 {
 /terms/
   .term-search input
   .term-row                     :target 边 = accent
+
+/abnormal-bound/                见 §12 与 docs/ABNORMAL_BOUND.md
+  站顶栏与站页脚仍用全站 token；中间为深色工具井（局部工具令牌）
+  不要把本页换肤成故事站金/衬线正文，也不要改全站 CSS 变量
 ```
 
 ### 9.3 主题开关（不要改逻辑）
@@ -706,3 +715,17 @@ h1, .story-content h2, .page-header h1, .featured-pick h2, .section-heading h2 {
 7. **不要**重做深浅色主题或改表面 token。
 
 改筛选摆法或组件找 UI-web；改事实与难度找 Bullie；工程实现找 Nibble；协调找 Salt。
+
+
+## 12. 异动边界（2026-12-04 · 给 Nibble）
+
+完整接入说明见 **`docs/ABNORMAL_BOUND.md`**。工具主区的组件、状态、口径与工具令牌仍以计算器设计说明为准（`/workspace/severe-abnormal-volatility/docs/DESIGN_HANDOFF.md`，已更名为「异动边界」并含壳层勘误）。下面是必须遵守的 IA 决定。
+
+1. 这是工具路径 `/abnormal-bound/`（含 pathPrefix 为 `/Finance-story-site/abnormal-bound/`），**不是新系列，不是故事**，不要做 `/story/abnormal-bound/`。
+2. 导航在「索引」之后加 **异动计算**，顺序为「首页 · 系列 · 人生 · 生意 · 索引 · 异动计算」。一期入口只有导航，不进 FilterBar、Hero 场景数、首页系列栅格，不新增首页模块，不改 Hero CTA。
+3. 视觉由 UI-web 定为「混合顶栏 + 工具井」（用以回应是否整页改用故事站令牌、或另做一套顶栏）：`app-bar` 与站页脚沿用现有故事站令牌与 `data-theme`；两者之间的计算主区使用工具令牌（画布 `#0E1218` 等），不要把栏线金、衬线标题或 `#0A0C10` 用作工具井画布。
+4. **不要**重做或修改全站主色板（Cool Ink Press D、表面方案 B、浅色 token）。不要改全局 CSS 变量来迁就本页。工具色只放在本页主区的局部作用域。
+5. 浅色主题下，顶栏与站页脚跟随浅色；工具井一期保持深色满铺，边界要清楚，避免像破版。ThemeToggle 仍在顶栏，且对壳层与站内其他页诚实。
+6. 不要第二套产品顶栏。不要复用 `.life-timeline`、生意表、FilterBar、故事卡。
+
+改工具主区字段与计算口径，以计算器设计说明为准；改壳层与导航接入，以 `docs/ABNORMAL_BOUND.md` 为准。协调找 Salt。
