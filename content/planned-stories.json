@@ -58,21 +58,6 @@
     ]
   },
   {
-    "slug": "fixed-vs-floating",
-    "title": "固定与浮动的天气赌局",
-    "seriesSlug": "home-and-debt",
-    "difficulty": "L2",
-    "tags": [
-      "宏观",
-      "投资"
-    ],
-    "topics": [
-      "利率风险",
-      "久期直觉",
-      "提前还款取舍"
-    ]
-  },
-  {
     "slug": "duration-mismatch",
     "title": "短债长投的裂痕",
     "seriesSlug": "home-and-debt",
@@ -228,20 +213,6 @@
       "公开自评里的价值投资与数字资产",
       "「基本面 + 科技叙事」自我概括",
       "与安全边际 / 能力圈对照"
-    ]
-  },
-  {
-    "slug": "bogle-costs-and-index",
-    "title": "约翰·博格：成本、指数，与不要找英雄",
-    "seriesSlug": "investor-ideas",
-    "difficulty": "L1",
-    "tags": [
-      "投资"
-    ],
-    "topics": [
-      "成本是相对可控的一边",
-      "指数 / 持有整个市场的直觉",
-      "不要找英雄"
     ]
   },
   {
