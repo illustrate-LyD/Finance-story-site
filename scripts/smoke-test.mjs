@@ -4,24 +4,32 @@ import path from 'node:path';
 const out = path.resolve('_site');
 const read = (p) => { assert.ok(fs.existsSync(path.join(out, p)), `missing ${p}`); return fs.readFileSync(path.join(out, p), 'utf8'); };
 const home = read('index.html');
-assert.equal((home.match(/class="series-card/g) || []).length, 8, 'home shows every series, including the preparing earnings-truth card');
+assert.equal((home.match(/class="series-card/g) || []).length, 8, 'home shows every series');
 assert.match(home, /名人投资理念/);
-assert.match(home, /8 个场景 · 34 篇可读 · 13 篇预告/);
-assert.match(home, /<aside class="hero-note"><strong>不是先背定义，而是先听故事。<\/strong><p>在熟悉的情境里遇见概念，用白话表格拆清机制，再回到实际例子。<\/p><span class="small">8 个场景 · 34 篇可读 · 13 篇预告<\/span><\/aside>/);
+assert.match(home, /8 个场景 · 41 篇可读 · 11 篇预告/);
+assert.match(home, /<aside class="hero-note"><strong>不是先背定义，而是先听故事。<\/strong><p>在熟悉的情境里遇见概念，用白话表格拆清机制，再回到实际例子。<\/p><span class="small">8 个场景 · 41 篇可读 · 11 篇预告<\/span><\/aside>/);
+assert.match(home, /先读这一篇/);
 assert.doesNotMatch(home, /即将上线/);
 const seriesGrid = home.slice(home.indexOf('<div class="series-grid">'), home.indexOf('id="life-path"'));
 assert.ok(seriesGrid.indexOf('/series/investor-ideas/') < seriesGrid.indexOf('/series/earnings-truth/'), '财报与真相 follows 名人投资理念');
-assert.match(seriesGrid, /<article class="series-card soon"><div class="card-kicker"><div class="series-order">08<\/div><\/div><h3><a href="\/series\/earnings-truth\/">财报与真相<\/a><\/h3><p>面向投资者，拆解知名上市公司的公开财报<\/p><div class="card-bottom"><span>筹备中<\/span><a href="\/series\/earnings-truth\/" aria-label="进入财报与真相系列">进入 →<\/a><\/div><\/article>/);
+assert.match(seriesGrid, /<article class="series-card"><div class="card-kicker"><div class="series-order">08<\/div><\/div><h3><a href="\/series\/earnings-truth\/">财报与真相<\/a><\/h3><p>面向投资者，拆解知名上市公司的公开财报<\/p><div class="card-bottom"><span>1 篇可读<\/span><a href="\/series\/earnings-truth\/" aria-label="进入财报与真相系列">进入 →<\/a><\/div><\/article>/);
+assert.doesNotMatch(seriesGrid, /class="series-card soon"/);
 assert.doesNotMatch(seriesGrid, /(?<!\d)0 篇可读|(?<!\d)0 篇预告|财报与真相 · 筹备中/);
 assert.match(home, /<details class="series-menu">[\s\S]*<a href="\/series\/earnings-truth\/">财报与真相<\/a>/);
 assert.doesNotMatch(home, /<span class="is-preparing">财报与真相/);
 const earnings = read('series/earnings-truth/index.html');
 assert.match(earnings, /<h1>财报与真相<\/h1>/);
 assert.match(earnings, /<p class="lead">面向投资者，拆解知名上市公司的公开财报<\/p>/);
-assert.match(earnings, /<aside class="preparing-block"><h2>这个场景正在筹备中<\/h2><p>内容供稿中。可先读「市场与周期 \/ 第一笔工资 \/ 买房与负债」。<\/p><a class="button" href="\/series\/markets-cycles\/">先读市场与周期<\/a><\/aside>/);
-assert.doesNotMatch(earnings, /已发布|接下来|class="story-card|href="\/story\/|data-filter-form|0 篇可读|0 篇预告|即将上线/);
+assert.match(earnings, /1 篇可读/);
+assert.doesNotMatch(earnings, /篇预告/);
+assert.match(earnings, /data-filter-form/);
+assert.match(earnings, /已发布/);
+assert.match(earnings, /<a href="\/story\/two-lines-of-surplus\/">两行盈余，哪一行才算平常<\/a>/);
+assert.doesNotMatch(earnings, /<aside class="preparing-block"><h2>这个场景正在筹备中<\/h2>/);
+assert.doesNotMatch(earnings, /0 篇可读|0 篇预告|即将上线/);
 assert.doesNotMatch(earnings, /descriptionHtml|本系列讲/);
-assert.ok(!fs.existsSync(path.join(out, 'story/earnings-truth/index.html')), 'preparing series has no fake story page');
+assert.ok(fs.existsSync(path.join(out, 'story/two-lines-of-surplus/index.html')), 'earnings-truth story is published');
+assert.ok(!fs.existsSync(path.join(out, 'story/earnings-truth/index.html')), 'series slug is not a fake story page');
 assert.equal((home.match(/开始阅读/g) || []).length, 1, 'one primary call to action');
 assert.ok((home.match(/class="story-card /g) || []).length <= 5, 'featured plus at most four continue cards');
 assert.match(home, /先读这一篇/);
@@ -36,7 +44,7 @@ assert.match(home, /<h3><a href="\/series\/running-a-business\/">做生意<\/a><
 assert.match(home, /<h3><a href="\/series\/retirement-legacy\/">养老与传承<\/a><\/h3>/);
 assert.doesNotMatch(home, /筹备中：家庭保障/);
 assert.match(home, /tag=%E4%BF%9D%E9%99%A9/, 'insurance tag links once a readable story exists');
-for (const slug of ['markets-cycles', 'first-paycheck', 'home-and-debt', 'family-protection', 'investor-ideas', 'running-a-business', 'retirement-legacy']) {
+for (const slug of ['markets-cycles', 'first-paycheck', 'home-and-debt', 'family-protection', 'investor-ideas', 'running-a-business', 'retirement-legacy', 'earnings-truth']) {
   const page = read(`series/${slug}/index.html`);
   assert.match(page, /data-filter-form/);
   assert.match(page, /data-readable-count>\d+</);
@@ -44,9 +52,9 @@ for (const slug of ['markets-cycles', 'first-paycheck', 'home-and-debt', 'family
   assert.match(page, /已发布/);
 }
 const retirement = read('series/retirement-legacy/index.html');
-assert.match(retirement, /data-readable-count>1</);
+assert.match(retirement, /data-readable-count>2</);
 assert.match(retirement, /data-preview-count>2</);
-assert.match(retirement, /1 篇可读 · 2 篇预告/);
+assert.match(retirement, /2 篇可读 · 2 篇预告/);
 assert.match(retirement, /<a href="\/story\/life-retirement-legacy\/">停了添柴之后，炉火怎么稳着烧<\/a>/);
 assert.match(retirement, /本系列有 1 篇也出现在<a href="\/life\/">人生场景<\/a>时间线/);
 assert.doesNotMatch(retirement, /<span>停了添柴之后，炉火怎么稳着烧<\/span>/);
@@ -66,7 +74,9 @@ assert.doesNotMatch(business, /这个场景正在筹备中/);
 assert.doesNotMatch(business, /也出现在<a href="\/life\/">人生场景/);
 const protection = read('series/family-protection/index.html');
 assert.match(protection, /雨伞不是摇钱树/);
-assert.match(protection, /data-readable-count>4</);
+assert.match(protection, /data-readable-count>5</);
+assert.match(protection, /5 篇可读/);
+assert.doesNotMatch(protection, /篇预告/);
 assert.match(protection, /<a href="\/story\/life-child-dca-account\/">给孩子另备一壶走远路的水<\/a>/);
 assert.match(protection, /<a href="\/story\/life-after-marriage-allocation\/">成亲之后，先画一张远近不同的地图<\/a>/);
 assert.match(protection, /本系列有 3 篇也出现在<a href="\/life\/">人生场景<\/a>时间线/);
@@ -74,27 +84,28 @@ assert.doesNotMatch(protection, /保障专题 · 筹备中/);
 assert.match(read('series/home-and-debt/index.html'), /本系列有 1 篇也出现在<a href="\/life\/">人生场景<\/a>时间线/);
 assert.doesNotMatch(read('series/markets-cycles/index.html'), /也出现在<a href="\/life\/">人生场景/);
 const paycheckCounts = read('series/first-paycheck/index.html');
-assert.match(paycheckCounts, /data-readable-count>5</);
+assert.match(paycheckCounts, /data-readable-count>6</);
 assert.match(paycheckCounts, /data-preview-count>1</);
-assert.match(paycheckCounts, /5 篇可读 · 1 篇预告/);
+assert.match(paycheckCounts, /6 篇可读 · 1 篇预告/);
 assert.match(paycheckCounts, /<a href="\/story\/life-graduation-plan\/">出师时最贵的不是钱袋<\/a>/);
 assert.match(paycheckCounts, /本系列有 1 篇也出现在<a href="\/life\/">人生场景<\/a>时间线/);
 assert.match(paycheckCounts, /value="L3" disabled/);
 assert.match(paycheckCounts, /精读尚无可读正文/);
 assert.match(paycheckCounts, /接下来/);
 // Planned stories are non-clickable cards only.
-for (const slug of ['ledger-hears-no-coins', 'tide-goes-out', 'shelf-vs-hotpot', 'fixed-vs-floating', 'duration-mismatch', 'juglar-vs-kitchin', 'debt-supercycle-sketch', 'sun-yuchen-value-and-narrative', 'bogle-costs-and-index', 'fisher-scuttlebutt-growth', 'receivables-aging-and-notes', 'compounding-quiet-years', 'legacy-structure-not-a-pile']) {
+for (const slug of ['ledger-hears-no-coins', 'tide-goes-out', 'shelf-vs-hotpot', 'duration-mismatch', 'juglar-vs-kitchin', 'debt-supercycle-sketch', 'sun-yuchen-value-and-narrative', 'fisher-scuttlebutt-growth', 'receivables-aging-and-notes', 'compounding-quiet-years', 'legacy-structure-not-a-pile']) {
   assert.ok(!fs.existsSync(path.join(out, `story/${slug}/index.html`)), `planned ${slug} has no fake story page`);
 }
 const index = read('terms/index.html');
-assert.equal((index.match(/class="term-row"/g) || []).length, 120, '120 terms; 安全边际 and 能力圈 merge with the Buffett brief');
+assert.equal((index.match(/class="term-row"/g) || []).length, 151, '151 terms; 安全边际 and 能力圈 merge with the Buffett brief');
 assert.match(index, /data-scene=/); assert.match(index, /data-difficulty=/); assert.match(index, /data-tag=/); assert.match(index, /name="difficulty"/);
-assert.match(index, /data-scene="earnings-truth"[^>]*data-soon="true"/);
+assert.match(index, /data-scene="earnings-truth"/);
+assert.doesNotMatch(index, /data-scene="earnings-truth"[^>]*data-soon="true"/);
 assert.doesNotMatch(index, /data-scene="earnings-truth"[^>]*disabled/);
 assert.match(index, /data-scene-preparing hidden/);
 assert.match(index, /这个场景正在筹备中/);
 assert.match(index, /data-term-search/); assert.match(index, /name="q"/);
-assert.match(index, /data-readable-count>120</);
+assert.match(index, /data-readable-count>151</);
 assert.match(index, /data-preview-count>0</);
 assert.match(index, /data-tag="保险"/);
 assert.doesNotMatch(index, /data-tag="保险"[^>]*>保障专题 · 筹备中/);
@@ -155,16 +166,16 @@ assert.match(jars, /返回系列 · 第一笔工资/);
 assert.doesNotMatch(jars, /返回系列 · 市场与周期|story\/new-ship-and-resale/, 'three-jars related stays in first-paycheck');
 const ideas = read('series/investor-ideas/index.html');
 assert.match(ideas, /class="format-badge">理念/);
-assert.match(ideas, /5 篇理念 · 3 篇预告/);
-assert.match(ideas, /data-preview-count>3</);
-assert.match(ideas, /接下来 · 预告 3 篇/);
+assert.match(ideas, /6 篇理念 · 2 篇预告/);
+assert.match(ideas, /data-preview-count>2</);
+assert.match(ideas, /接下来 · 预告 2 篇/);
 assert.match(ideas, /<a href="\/story\/graham-mr-market\/">格雷厄姆：市场先生与安全边际源流<\/a>/);
 assert.match(ideas, /<a href="\/story\/lynch-know-what-you-own\/">彼得·林奇：只买你懂的生意<\/a>/);
 assert.doesNotMatch(ideas, /<span>格雷厄姆：市场先生与安全边际源流<\/span>|<span>彼得·林奇：只买你懂的生意<\/span>/);
 assert.match(ideas, /筛选后/);
 assert.match(ideas, /索罗斯：反射性与盛衰序列/);
 assert.doesNotMatch(ideas, /篇故事|篇完整故事/);
-for (const title of ['孙宇晨：自称的价值投资，与叙事和代币', '约翰·博格：成本、指数，与不要找英雄', '菲利普·费雪：闲聊调研与成长股的十五项要点']) {
+for (const title of ['孙宇晨：自称的价值投资，与叙事和代币', '菲利普·费雪：闲聊调研与成长股的十五项要点']) {
   assert.match(ideas, new RegExp(`<h3><span>${title}</span></h3>`), title);
   assert.doesNotMatch(ideas, new RegExp(`/story/[^"]*">${title}`), `${title} is not a story link`);
 }
@@ -311,7 +322,7 @@ assert.match(read('series/home-and-debt/index.html'), /<a href="\/story\/life-ma
 assert.doesNotMatch(css, /--bg-canvas: #0A0C10[\s\S]{0,80}#12151B|#12151B|--bg-surface: #12151B|--bg-muted: #1A1E26|--border-subtle: #252A33/, 'scheme B surfaces stay');
 
 const markets = read('series/markets-cycles/index.html');
-assert.match(markets, /10 篇可读 · 4 篇预告/);
+assert.match(markets, /11 篇可读 · 4 篇预告/);
 assert.match(markets, /name="difficulty" value="L3"/);
 assert.doesNotMatch(markets, /value="L3" disabled/);
 assert.doesNotMatch(markets, /精读尚无可读正文/);
@@ -480,9 +491,52 @@ for (const [slug, spec] of Object.entries(addedStories)) {
   for (const term of spec.terms) assert.ok(table.includes(`<th scope="row">${term}</th>`), `${slug} ${term}`);
   for (const context of spec.contexts) assert.ok(table.includes(`<td>${context}</td>`), `${slug} context`);
 }
-assert.match(read('series/home-and-debt/index.html'), /3 篇可读 · 2 篇预告/);
+assert.match(read('series/home-and-debt/index.html'), /4 篇可读 · 1 篇预告/);
 assert.match(read('series/running-a-business/index.html'), /<a href="\/story\/high-margin-still-losing\/">毛利率 40%，为什么越卖越亏<\/a>/);
 assert.doesNotMatch(home, /<h2>越涨越像该跟，越跌越像该等<\/h2>/);
-assert.doesNotMatch(home, /先遇上荒年|行情先生来敲门|仓库换了地址/);
+assert.doesNotMatch(home, /先遇上荒年|行情先生来敲门|仓库换了地址|银箱比账本先见底|未定/);
 
-console.log('P0 smoke tests: PASS — 8 scenes, 34 readable, 13 previews, 120 terms; life timeline 7/6/0; business path 5/0.');
+const week = {
+  'the-barn-is-still-full': { title: '谷仓还满的时候', series: '市场与周期', seriesSlug: 'markets-cycles', date: '2026-12-07', level: 'L2', lead: '河镇看年成，不靠一句「今年好不好」', terms: ['领先指标', '同步指标', '滞后指标', '长而不定时滞', '证实偏差'], contexts: ['订舱和上游的水，走在年成前面', '石磨今天转得勤不勤', '冬末清点的谷仓和事后收上来的税银'] },
+  'ten-on-the-sign': { title: '牌上写着十两，袋里只有七两多', series: '第一笔工资', seriesSlug: 'first-paycheck', date: '2026-12-08', level: 'L1', lead: '河镇的学徒阿禾，终于领到出师后的第一笔工钱', terms: ['应发工资', '实发工资', '代扣代缴', '锚定效应'], contexts: ['牌上写的是十两', '实发：七两四钱'] },
+  'fixed-vs-floating': { title: '两张屋契，两种天气', series: '买房与负债', seriesSlug: 'home-and-debt', date: '2026-12-09', level: 'L2', lead: '河镇的粮行门口，并排贴着两种屋契', terms: ['固定利率', '浮动利率', '利率风险', '提前还款选择权', '确定性效应'], contexts: ['往后许多年，每月要交的数写死在纸上', '每过一季，账房会按当时街上借粮的价钱，把月钱重新算一遍'] },
+  'same-day-claims': { title: '这口仓怕的，是大家同一天来领', series: '家庭保障', seriesSlug: 'family-protection', date: '2026-12-10', level: 'L2', lead: '河镇东头有一口公仓，叫「共济仓」', terms: ['风险池', '大数法则', '个体风险', '再保险', '小数定律'], contexts: ['各家按年往里交一小袋粮', '每一户交得薄，合起来却够补那几户厚的窟窿'] },
+  'two-lines-of-surplus': { title: '两行盈余，哪一行才算平常', series: '财报与真相', seriesSlug: 'earnings-truth', date: '2026-12-11', level: 'L2', lead: '腊月，河镇纸坊「听雨轩」把年册送到东家桌上', terms: ['非GAAP调整后利润', '扣非净利润', '股份支付', '框架效应'], contexts: ['右边一行，旁边注着三个小字：调整后', '不要把「调整后」和「扣非」当成同一个词'] },
+  'the-deed-did-not-change': { title: '契上的数目没有变，袋里的米却少了', series: '养老与传承', seriesSlug: 'retirement-legacy', date: '2026-12-12', level: 'L2', lead: '河镇的养老仓，有一条沿用多年的规矩', terms: ['购买力风险', '名义金额', '实际购买力', '队列效应与时期效应'], contexts: ['仓里没有少给，购买力却可能已经少了', '契上记的，是银子的数目'] },
+  'bogle-costs-and-index': { title: '翻草垛的人，和收下整垛草的人', series: '名人投资理念', seriesSlug: 'investor-ideas', date: '2026-12-13', level: 'L1', lead: '河镇的谷场上，堆着上百座草垛', terms: ['成本至关重要假说', '主动管理的算术', '买下整座草垛', '幸存者偏差'], contexts: ['扣掉这些钱之后，翻垛的人拿到手的，要比把整座谷场按原来的样子收下的人少一截', '有人挑走了好垛，就有人接住了差垛'], fable: true },
+};
+for (const [slug, spec] of Object.entries(week)) {
+  const page = read(`story/${slug}/index.html`);
+  const seriesPage = read(`series/${spec.seriesSlug}/index.html`);
+  assert.match(page, new RegExp(`<h1>${spec.title}</h1>`), slug);
+  assert.match(page, new RegExp(`返回系列 · ${spec.series}`), slug);
+  assert.match(page, new RegExp(spec.date), slug);
+  assert.match(page, new RegExp(`level-${spec.level}`), slug);
+  assert.match(page, /href="#story">故事/, `${slug} stays a fable`);
+  assert.doesNotMatch(page, /href="#story">理念/, `${slug} was not rewritten as a brief`);
+  assert.doesNotMatch(page, /replaces_planned|format_note|replaces_planned_title/, `${slug} intake fields are not page fields`);
+  const storySection = page.match(/id="story"[\s\S]*?(?=<section id="terms")/)?.[0] || '';
+  assert.ok(storySection.includes(spec.lead), `${slug} keeps the fable`);
+  assert.ok(storySection.includes('知识拆解'), `${slug} keeps the explanation`);
+  assert.ok(storySection.includes('非投资建议'), `${slug} keeps the closing note`);
+  assert.doesNotMatch(storySection, /\*\*/, `${slug} bold markers render`);
+  assert.doesNotMatch(page, /<section id="example"/, `${slug} explanation stays in the story body`);
+  assert.match(seriesPage, new RegExp(`<a href="/story/${slug}/">${spec.title}</a>`), slug);
+  assert.doesNotMatch(seriesPage, new RegExp(`<span>${spec.title}</span>`), `${slug} is not a preview card`);
+  const table = page.match(/class="term-table"[\s\S]*?<\/table>/)?.[0] || '';
+  for (const term of spec.terms) assert.ok(table.includes(`<th scope="row">${term}</th>`), `${slug} ${term}`);
+  for (const context of spec.contexts) assert.ok(table.includes(`<td>${context}</td>`), `${slug} context`);
+}
+assert.match(read('story/two-lines-of-surplus/index.html'), /此前《仓库换了地址》讲的是渠道填货，货从自家仓搬到别人的仓，出货可以先好看。/);
+assert.doesNotMatch(read('series/home-and-debt/index.html'), /固定与浮动的天气赌局/);
+assert.match(read('series/home-and-debt/index.html'), /<h3><span>短债长投的裂痕<\/span><\/h3>/);
+assert.doesNotMatch(ideas, /约翰·博格：成本、指数，与不要找英雄/);
+assert.match(ideas, /<a href="\/story\/bogle-costs-and-index\/">翻草垛的人，和收下整垛草的人<\/a>/);
+assert.match(read('story/bogle-costs-and-index/index.html'), /<h2><span class="section-number">01<\/span>故事<\/h2>/);
+assert.doesNotMatch(read('story/bogle-costs-and-index/index.html'), /<h2><span class="section-number">01<\/span>理念<\/h2>/);
+for (const title of ['银箱比账本先见底', '仓库换了地址', '先遇上荒年', '行情先生来敲门']) {
+  assert.equal((htmlFiles(out).filter((file) => fs.readFileSync(file, 'utf8').includes(`<h1>${title}</h1>`)).length), 0, `${title} was not published`);
+}
+assert.doesNotMatch(home, /12-14|12-20|下周/);
+
+console.log('P0 smoke tests: PASS — 8 scenes, 41 readable, 11 previews, 151 terms; life timeline 7/6/0; business path 5/0.');
