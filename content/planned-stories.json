@@ -272,5 +272,120 @@
       "用途和时间分开想",
       "安排可能走不同通道（概念级）"
     ]
+  },
+  {
+    "slug": "ex-dividend-price-drop",
+    "title": "分红那天，股价为何先矮了一截",
+    "seriesSlug": "markets-cycles",
+    "difficulty": "L1",
+    "tags": [
+      "投资",
+      "宏观"
+    ],
+    "topics": [
+      "除息日股价通常相应下调",
+      "价格回报与含分红的总回报",
+      "分红与送转"
+    ]
+  },
+  {
+    "slug": "minimum-payment-revolving-interest",
+    "title": "每月只还最低那一笔，欠账为何越滚越长",
+    "seriesSlug": "first-paycheck",
+    "difficulty": "L1",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "信用卡最低还款与循环利息",
+      "只还最低额时大部分余额继续计息",
+      "实际年化成本可能远高于月费率"
+    ]
+  },
+  {
+    "slug": "loan-term-monthly-payment",
+    "title": "同样的月钱，借的年头不一样",
+    "seriesSlug": "home-and-debt",
+    "difficulty": "L2",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "贷款期限长短的取舍",
+      "期限拉长月供变轻、总利息更多",
+      "期限缩短则月供更重、本金还得更快"
+    ]
+  },
+  {
+    "slug": "beneficiary-who-receives-claim",
+    "title": "理赔那天，钱交到谁手里",
+    "seriesSlug": "family-protection",
+    "difficulty": "L1",
+    "tags": [
+      "保险"
+    ],
+    "topics": [
+      "受益人指定",
+      "未指定或指定不清时保险金可能按遗产处理",
+      "受益人变更与法定继承不是一回事"
+    ]
+  },
+  {
+    "slug": "pricing-power-without-cutting",
+    "title": "别人都在降价，他为何还能不降",
+    "seriesSlug": "running-a-business",
+    "difficulty": "L2",
+    "tags": [
+      "投资",
+      "微观"
+    ],
+    "topics": [
+      "定价权",
+      "差异化、转换成本或品牌",
+      "没有定价权时成本上涨只能自己吞下"
+    ]
+  },
+  {
+    "slug": "goodwill-on-the-books",
+    "title": "买铺子多付的那笔钱，挂在账上叫什么",
+    "seriesSlug": "earnings-truth",
+    "difficulty": "L2",
+    "tags": [
+      "投资",
+      "微观"
+    ],
+    "topics": [
+      "商誉",
+      "收购价高于净资产公允价值的部分",
+      "不逐年摊销但要做减值测试"
+    ]
+  },
+  {
+    "slug": "annuity-longevity-risk",
+    "title": "按月领到走不动那天的那张契",
+    "seriesSlug": "retirement-legacy",
+    "difficulty": "L2",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "年金与长寿风险",
+      "活多久领多久的收入是长寿风险分担",
+      "代价是流动性和灵活性下降"
+    ]
+  },
+  {
+    "slug": "howard-marks-risk-not-volatility",
+    "title": "霍华德·马克斯：风险不是上下晃，是亏掉本金",
+    "seriesSlug": "investor-ideas",
+    "difficulty": "L2",
+    "tags": [
+      "投资"
+    ],
+    "topics": [
+      "风险不等于波动率",
+      "永久性损失的可能性",
+      "风险往往在看起来最安全的时候积累"
+    ]
   }
 ]
